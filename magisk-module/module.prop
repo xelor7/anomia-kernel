@@ -1,6 +1,6 @@
 id=anomia_ksu
 name=anomia-kernel (G990E HZH4)
-version=v1.0.0-HZH4
+version=v1.1.0-HZH4
 versionCode=1
 author=anomia
 description=Loads the KernelSU kernel module kko-HZH4.ko (vermagic 5.4.242-32179049-abG990EXXSOHZH4) at every boot. Requires Magisk. KernelSU manager then provides root.
