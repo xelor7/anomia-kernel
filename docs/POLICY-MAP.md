@@ -14,6 +14,8 @@ Policy: policydb v30, MLS enabled, 3,624 types, 75,844 allow rules.
 | init changes its own label (`setcon`, dyntransition) | **CLOSED** | init holds no dyntransition. The only dyntransition rules in the whole policy: adbd to adbd_tradeinmode, app_zygote to isolated_app, runas to app domains. |
 | init executes a foreign program (`execute_no_trans`) | **CLOSED** | No execute_no_trans on system_file; no read on app_data_file. Any exec-shaped payload is dead on arrival. |
 | A normal app talks to init's sockets | **CLOSED** | untrusted_app holds no connectto to init unix_stream_socket. |
+| init creates a socket node directly in /dev (`/dev/.sud`) | **CLOSED** | `init device:sock_file create` is absent from the policy; `bind()` on /dev/.sud fails (r22 run, marker dfE1, daemon alive to its last step). |
+| init creates a socket node in /dev/socket | **OPEN** | `allow init socket_device:sock_file { create setattr unlink }`; every domain may search /dev/socket. The r19 daemon therefore listens at `/dev/socket/.sud`. |
 | adb (shell / adbd / adbd_common) talks to init's sockets | **OPEN** | `allow { adbd adbd_common shell } init:unix_stream_socket connectto`. Checked at the client label, so the session is full-duplex. This is the door r19 walks through. |
 | vold writes its vendor module type | **CLOSED** | vendor_incremental_module is a dead type: no create or write rules anywhere in the policy. |
 | Anybody relabels into a loadable type | **CLOSED** | No subject holds relabelto on vendor_file or system_file. |
