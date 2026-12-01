@@ -1,0 +1,45 @@
+# anomia kernel fragment (v1.2.0)
+# Every line either measured on the r9s, guarded at runtime by tune/service.sh, or written
+# down as deliberate in KERNEL-CRAFT.md. A flag without a reason is clutter with ambitions.
+
+# ---- root, wrought in ----
+CONFIG_KSU=y
+CONFIG_KSU_KPROGES_HOOK=y
+CONFIG_KSU_SUS_SU=n
+
+# ---- compression and memory ----
+CONFIG_ZRAM=y
+CONFIG_ZRAM_WRITEBACK=y
+CONFIG_ZSMALLOC=y
+# compression backends: enable what this tree offers (LZ4 at minimum); ZSTD if present
+CONFIG_ZRAM_LZ4_COMPRESS=y
+# CONFIG_ZRAM_ZSTD_COMPRESS=y   # uncomment only if the tree's zram/Kconfig offers it
+
+# ---- network ----
+CONFIG_TCP_CONG_BBR=y
+CONFIG_DEFAULT_BBR=y
+CONFIG_NET_SCH_FQ=y
+CONFIG_NETFILTER=y
+CONFIG_IO_URING=y
+
+# ---- storage ----
+CONFIG_UFS_FS=y
+CONFIG_MQ_IOSCHED_KYBER=y
+CONFIG_IOSCHED_KYBER=y
+CONFIG_CFQ_GROUP_IOSCHED=n
+CONFIG_F2FS_FS=y   # r9s userdata is f2fs on this firmware generation
+
+# ---- latency ----
+CONFIG_HZ_1000=y
+CONFIG_HZ=1000
+CONFIG_PREEMPT=y
+CONFIG_SCHED_AUTOGROUP=y
+CONFIG_NR_CPUS=8
+CONFIG_COMPACTION=y
+CONFIG_TRANSPARENT_HUGEPAGE=madvise
+
+# ---- identity ----
+CONFIG_LOCALVERSION="-anomia"
+CONFIG_LOCALVERSION_AUTO=n
+# deliberate exclusions (whence and why: KERNEL-CRAFT.md): WireGuard backport, MGLRU,
+# thin-LTO, KCal — none of them fit a 5.4 Exynos BSP without becoming the phone's illness.

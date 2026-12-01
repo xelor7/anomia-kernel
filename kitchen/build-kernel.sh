@@ -48,36 +48,7 @@ ls "$SRCROOT"/arch/arm64/configs/ | grep -iE "r9s|g990|exynos2100|universal2100"
 DEFCONFIG="${DEFCONFIG:-exynos2100-r9s_defconfig}"   # <- confirm from the listing above
 
 # anomia fragment: performance + KernelSU-ready (applied as extra options after defconfig)
-FRAG="$WORK/anomia.fragment"
-cat > "$FRAG" <<'EOF'
-# ---- anomia kernel fragment (v1.1.0) ----
-# performance
-CONFIG_ZRAM=y
-CONFIG_ZRAM_WRITEBACK=y
-CONFIG_ZSMALLOC=y
-CONFIG_ZSMALLOC_STAT=y
-CONFIG_NETFILTER=y
-CONFIG_TCP_CONG_BBR=y
-CONFIG_DEFAULT_BBR=y
-CONFIG_SCHED_AUTOGROUP=y
-CONFIG_NR_CPUS=8
-CONFIG_UFS_FS=y
-CONFIG_CFQ_GROUP_IOSCHED=n
-CONFIG_IOSCHED_KYBER=y
-CONFIG_MQ_IOSCHED_KYBER=y
-# KernelSU integration (kernel side, no LKM needed when built-in)
-CONFIG_KSU=y
-CONFIG_KSU_KPROGES_HOOK=y
-CONFIG_KSU_SUS_SU=n
-# leaner, colder
-CONFIG_HZ_1000=y
-CONFIG_HZ=1000
-CONFIG_PREEMPT=y
-CONFIG_COMPACTION=y
-CONFIG_TRANSPARENT_HUGEPAGE=madvise
-EOF
-echo "[anomia] fragment written ($FRAG)"
-
+FRAG="$(dirname "$0")/anomia.fragment"   # the fragment lives beside this script
 # ---------------------------------------------------------------- 3. BUILD
 cd "$SRCROOT"
 export PATH="/usr/lib/llvm-15/bin:$PATH"
