@@ -1,0 +1,24 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package Magisk module
+        run: bash packaging/build-module.sh out/anomia-root-magisk-module-${{ github.ref_name }}.zip
+      - name: Checksums
+        run: |
+          cd out
+          sha256sum *.zip > SHA256SUMS.txt
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/*.zip
+            out/SHA256SUMS.txt
+          body_path: RELEASE-NOTES.md

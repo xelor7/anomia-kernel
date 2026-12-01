@@ -1,0 +1,13 @@
+anomia-kernel — root kernel module for the Samsung Galaxy S21 FE (SM-G990E).
+
+Kernel-side code is licensed GPL-2.0-only, consistent with KernelSU
+(https://github.com/KernelSU-Next/KernelSU-Next, GPL-2/3) and the Linux kernel.
+
+Copyright (C) 2026 anomia
+
+This program is free software; you can redistribute it and/or modify it under the terms of the
+GNU General Public License, version 2, as published by the Free Software Foundation.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the GNU General Public License v2 for more details: https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
